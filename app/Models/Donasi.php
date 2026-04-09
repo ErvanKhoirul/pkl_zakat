@@ -10,6 +10,9 @@ class Donasi extends Model
         'nama',
         'email',
         'nominal',
+        'payment_method',
+        'bank_name',
+        'ewallet_name',
         'pesan',
         'program_id',
     ];

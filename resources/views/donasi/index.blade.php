@@ -24,7 +24,7 @@
                     <h5 class="fw-bold text-secondary mb-3">Pilih Metode Donasi</h5>
 
                     {{-- Opsi: Donasi Lewat Website --}}
-                    <a href="{{ route('donasi.userForm') }}"
+                    <a href="{{ route('donasi.userForm', $id) }}"
                        class="btn btn-primary w-100 py-3 mb-3 rounded-3 d-flex justify-content-center align-items-center gap-2">
                         <i class="bi bi-credit-card fs-4"></i> 
                         <span class="fw-semibold">Donasi Langsung Lewat Website</span>

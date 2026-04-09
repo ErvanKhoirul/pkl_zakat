@@ -10,6 +10,11 @@ class RecipientController extends Controller
     {
         $query = Recipient::query();
 
+        if ($request->no_induk) {
+    $query->where('no_induk', 'like', '%' . $request->no_induk . '%');
+        }
+
+
         if ($request->filled('name')) {
             $query->where('name', 'like', '%' . $request->name . '%');
         }

@@ -61,18 +61,24 @@ class DonasiController extends Controller
     public function userStore(Request $request)
     {
         $request->validate([
-            'nama'    => 'required|string|max:100',
-            'email'   => 'required|email',
-            'nominal' => 'required|numeric|min:1000',
-            'pesan'   => 'nullable|string|max:1000',
+            'nama'           => 'required|string|max:100',
+            'email'          => 'required|email',
+            'nominal'        => 'required|numeric|min:1000',
+            'payment_method' => 'required|in:cash,transfer,online',
+            'bank_name'      => 'nullable|required_if:payment_method,transfer|in:mandiri,bca,bni',
+            'ewallet_name'   => 'nullable|required_if:payment_method,online|in:dana,ovo,gopay',
+            'pesan'          => 'nullable|string|max:1000',
         ]);
 
         Donasi::create([
-            'nama'       => $request->nama,
-            'email'      => $request->email,
-            'nominal'    => $request->nominal,
-            'pesan'      => $request->pesan,
-            'program_id' => $request->program_id,
+            'nama'           => $request->nama,
+            'email'          => $request->email,
+            'nominal'        => $request->nominal,
+            'payment_method' => $request->payment_method,
+            'bank_name'      => $request->bank_name,
+            'ewallet_name'   => $request->ewallet_name,
+            'pesan'          => $request->pesan,
+            'program_id'     => $request->program_id,
         ]);
         // Tambah saldo program umum
     $program = Program::find($request->program_id);
