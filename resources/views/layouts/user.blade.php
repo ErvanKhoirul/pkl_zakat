@@ -210,6 +210,7 @@
   </div>
 </footer>
 
+
 <script src="{{ asset('user/js/bootstrap.bundle.min.js') }}"></script>
 @stack('scripts')
 
